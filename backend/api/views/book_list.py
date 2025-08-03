@@ -20,26 +20,26 @@ class BookPagination(PageNumberPagination):
     max_page_size = 15
     page_size_query_param = "page_size"
 
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = "__all__"
 
+class CategorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Category
+        fields = "__all__"
+
+class BookSerializer(serializers.ModelSerializer):
+    tags = TagSerializer(many=True, read_only=True)
+    category = CategorySerializer(read_only=True)
+    class Meta:
+        model = Book
+        fields = "__all__"
 class BookListApi(APIView):
     throttle_classes = [BookThrottle] 
 
-    class TagSerializer(serializers.ModelSerializer):
-        class Meta:
-            model = Tag
-            fields = "__all__"
 
-    class CategorySerializer(serializers.ModelSerializer):
-        class Meta:
-            model = Category
-            fields = "__all__"
-
-    class BookSerializer(serializers.ModelSerializer):
-        tags = TagSerializer(many=True, read_only=True)
-        category = CategorySerializer(read_only=True)
-        class Meta:
-            model = Book
-            fields = "__all__"
             
     def get(self, request):
         books = book_list_by_filter(filter=request.query_params)
