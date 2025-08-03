@@ -1,6 +1,7 @@
 from django.urls import path, include
 from api.views.book_list import BookListApi
 from api.views.book_create import BookCreateApi
+from api.views.tag_list import TagListApi
 
 
 app_name = 'api'
@@ -10,10 +11,15 @@ book_patterns = [
     path('create/', BookCreateApi.as_view(), name='create'),
 ]
 
-urlpatterns = [
-    path('books/', include((book_patterns, 'books'))), 
+tag_patterns = [
+    path('', TagListApi.as_view(), name="list"),
 ]
 
+urlpatterns = [
+    path('books/', include((book_patterns, 'books'))), 
+    path('tags/', include((tag_patterns, 'tags'))), 
+
+]
 
 
 # HOW TO STRUCTURE URLS
