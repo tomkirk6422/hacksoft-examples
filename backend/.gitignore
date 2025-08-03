@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg
+*.egg-info/
+.env/
+.venv/
+env/
+venv/
+.mypy_cache/
+.dmypy.json
+.pyre/
