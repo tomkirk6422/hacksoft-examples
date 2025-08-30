@@ -12,19 +12,23 @@
 <script setup>
 import { ref } from "vue";
 
-const categories = [
-  "Fiction",
-  "Non-fiction",
-  "Science",
-  "Fantasy",
-  "Biography",
-];
 
-const form = {
+
+const form = ref({
   category: "",
   name: "",
   description: "",
-};
+});
+
+const fetchTags = async() => {
+  try {
+    const response = await fetch('http://localhost:8000/api/tags/');
+    
+
+  
+
+  }
+}
 </script>
 
 <style scoped>
